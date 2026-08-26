@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function add7 (num) {
+        //     return num + 7;
+        // }
+
+        // console.log(add7(10));
+
+        // function multiply(a, b) {
+        //     return a*b;
+        // }
+
+        // console.log(multiply(3, 2));
+
+        // function capitalize(word){
+        //     word = word.at(0).toUpperCase() + word.substring(1).toLowerCase();;
+        //     return word;
+        // }
+
+        // console.log(capitalize("abcd"));
+        // console.log(capitalize("ABCD"));
+        // console.log(capitalize("aBcD"));
+
+        // function lastLetter (word) {
+        //     return word.at(-1);
+        // }
+
+        // console.log(lastLetter("abcd"));
+
+        //rock paper scissors
+
+        function getComputerChoice() {
+            let number = Math.random();
+            if (number <= 0.33) {
+                return "rock";
+            } else if (number >= 0.66) {
+                return "paper";
+            } else {
+                return "scissors";
+            }
+        }
+
+        //console.log(getComputerChoice());
+
+        function getHumanChoice() {
+            return prompt("Enter your choice").toLowerCase();
+        }
+
+        //console.log(getHumanChoice());
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound(humanChoice, computerChoice) {
+            let humanWon = false;
+            if (humanChoice == "paper") {
+                if (computerChoice == "scissors") {
+                    console.log("you lose. scissors beat paper")
+                    computerScore+=1
+                } else if (computerChoice == "rock") {
+                    console.log("you win. paper beats rock")
+                   humanScore+=1
+                } else {
+                    console.log("you tied")
+                }
+            } else if (humanChoice == "scissors") {
+                if (computerChoice == "paper") {
+                    console.log("you win. scissors beat paper")
+                   humanScore+=1
+                } else if (computerChoice == "rock") {
+                    console.log("you lose. rock beats scissors")
+                    computerScore+=1
+                } else {
+                    console.log("you tied")
+                }
+            } else if (humanChoice == "rock") {
+                if (computerChoice == "paper") {
+                    console.log("you lose. paper beats rock")
+                    computerScore+=1
+                } else if (computerChoice == "scissors") {
+                    console.log("you win. rock beats scissors")
+                   humanScore+=1
+                } else {
+                    console.log("you tied")
+                }
+            }
+        }
+
+        function playGame() {
+            for (i=0; i<5; i++) {
+                 playRound(getHumanChoice(), getComputerChoice());
+            }
+
+            if (humanScore > computerScore) {
+                console.log("YOU WIN")
+            } else if (computerScore > humanScore) {
+                console.log("YOU LOSE")
+            } else {
+                console.log("YOU TIED")
+            }
+        }
+
+        playGame()
+    </script>
+</body>
+</html>
